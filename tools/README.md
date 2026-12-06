@@ -1,11 +1,19 @@
 # Tools
 
-Source code for the tools in the build log goes here, one folder per tool:
+One folder per tool. Each has a `README.md` (what it does, how I built it, changelog with problems and fixes) and a `src/` folder with the code.
 
-- `stocktake/` — StockTake Pro (also live at somesh142.github.io/Stock-Take)
-- `price-tag-printer/` — Python ESC/POS print server and price-check pages
-- `pricelynk-sheets/` — Apps Script backend, admin portal and staff printer
-- `unload-tally/` — container unloading and outlet split tool
-- `transfer-pdf/` — offline photo-to-transfer-PDF app
+| Folder | Tool |
+| --- | --- |
+| [warehouse-picking-app](warehouse-picking-app/) | Warehouse Picking & Ordering App (Apps Script + Cin7) |
+| [snappo](snappo/) | SnapPO — invoice to draft Cin7 purchase order |
+| [pricelynk-sheets](pricelynk-sheets/) | PriceLynk on Google Sheets: prices, tag printer, stock transfer |
+| [price-tag-printer](price-tag-printer/) | Python ESC/POS print server and price-check pages |
+| [stocktake](stocktake/) | StockTake Pro |
+| [unload-tally](unload-tally/) | Container unloading and outlet split tool |
+| [transfer-pdf](transfer-pdf/) | Offline photo-to-transfer-PDF app |
+| [aging-transfer-planner](aging-transfer-planner/) | Aging stock planner and expiry dashboard |
+| [online-store](online-store/) | srimuruganonline.com on Shopify |
+| [membership](membership/) | Members Club tools |
+| [smt-jarvis](smt-jarvis/) | SMT JARVIS assistant |
 
-Before adding code, remove API keys, passwords, spreadsheet IDs and any customer data.
+Before adding code, I remove API keys, passwords, PINs, spreadsheet IDs and any customer data.

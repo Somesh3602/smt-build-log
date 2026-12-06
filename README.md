@@ -24,6 +24,7 @@ The earliest entries start on 10 March 2026. Entries up to 25 November 2026 were
 - [Automation and AI agents](#automation-and-ai-agents)
 - [What I learned](#what-i-learned)
 - [Daily log](#daily-log)
+- [Tool folders](tools/) · [Daily notes](daily/)
 
 ## Timeline at a glance
 
@@ -31,6 +32,9 @@ Newest first.
 
 | Date (2026) | Tool | What happened |
 | --- | --- | --- |
+| 6 Dec | Warehouse Picking & Ordering App | Apps Script app with live Cin7 stock: category order form, multi-store picking, expiry alerts, PIN roles |
+| 4 Dec | SnapPO | Reads supplier invoices and creates draft Cin7 POs; rebuilt from Node.js to Apps Script |
+| 1 Dec | PriceLynk Stock Transfer | Shared transfer page with offline-first entry and PDF/CSV/WhatsApp export |
 | 23 Nov | PriceLynk on Google Sheets | Rebuilt the database, admin portal and staff printer on Apps Script; added print tracking and live Cin7 option |
 | 21 Nov | SMT JARVIS | Pricing rules engine, re-order logic and approval gates with a voice UI; 13 tests passing |
 | 18 Nov | Outlet Split Tally + Supabase app | Tap-to-tally unloading tool reloaded for new shipments; separate React/Supabase production version |
@@ -248,3 +252,6 @@ One entry per day I build or change a tool, newest first, each added in its own 
 
 | Date | Tool | What I did | Problem → fix | Status |
 | --- | --- | --- | --- | --- |
+| 6 Dec 2026 | Warehouse Picking & Ordering App | Added warehouse/admin PINs, an admin Setup tab for categories, and a new phone-friendly UI with dashboard charts | Login error: old Code.gs still deployed → pasted new file, new version. Stock stuck: auto-sync off → turned on 15-min trigger | Live |
+| 4 Dec 2026 | SnapPO | Built invoice → draft Cin7 PO agent; rebuilt from Node.js to Apps Script; demo video | Totals off by rounding → per-line rounding with GST/freight. Cin7 needed "Approach" field → default added | Working; drafts only |
+| 1 Dec 2026 | PriceLynk Stock Transfer | Shared stock transfer page with scan, expiry/batch, PDF/CSV/WhatsApp and status flow | Per-scan saving too slow → cached products on phone, batched sync | Rolling out |
