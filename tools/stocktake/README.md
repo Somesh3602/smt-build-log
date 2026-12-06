@@ -1,14 +1,5 @@
-# StockTake Pro
+# StockTake Pro — source code
 
-Barcode stock-take app with Cin7 import, offline saving and variance reports. Live at somesh142.github.io/Stock-Take.
+The story and every update for this tool: [main build log → StockTake Pro](../../README.md#stock-take-apps).
 
-Full story so far: [main build log](../../README.md#stock-take-apps).
-
-## Changelog
-
-| Date | What changed | Problem → fix |
-| --- | --- | --- |
-
-## Files
-
-Source files go in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload.
+Code is in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload. Each change to a file is a commit, so the file history shows every version.

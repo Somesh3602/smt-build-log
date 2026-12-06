@@ -1,14 +1,5 @@
-# SMT JARVIS
+# SMT JARVIS — source code
 
-Assistant for pricing rules and re-ordering with human approval.
+The story and every update for this tool: [main build log → SMT JARVIS](../../README.md#automation-and-ai-agents).
 
-Full story so far: [main build log](../../README.md#automation-and-ai-agents).
-
-## Changelog
-
-| Date | What changed | Problem → fix |
-| --- | --- | --- |
-
-## Files
-
-Source files go in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload.
+Code is in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload. Each change to a file is a commit, so the file history shows every version.

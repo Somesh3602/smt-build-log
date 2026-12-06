@@ -1,14 +1,5 @@
-# Outlet Split Tally
+# Outlet Split Tally — source code
 
-Container unloading and outlet split tool.
+The story and every update for this tool: [main build log → Outlet Split Tally](../../README.md#container-unloading-and-outlet-split-tool).
 
-Full story so far: [main build log](../../README.md#container-unloading-and-outlet-split-tool).
-
-## Changelog
-
-| Date | What changed | Problem → fix |
-| --- | --- | --- |
-
-## Files
-
-Source files go in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload.
+Code is in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload. Each change to a file is a commit, so the file history shows every version.

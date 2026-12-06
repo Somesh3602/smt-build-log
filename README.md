@@ -10,7 +10,7 @@ How I work: I find the problem on the shop floor, write the requirements, choose
 
 Scope: only tools and systems I built or implemented. Day-to-day operations work, supplier names, customer data and security details are left out.
 
-The earliest entries start on 10 March 2026. Entries up to 25 November 2026 were written up together on 26 November 2026 from my session history; from then on, each day is added in its own dated commit.
+The earliest entries start on 10 March 2026. Entries up to 25 November 2026 were written up together on 26 November 2026 from my session history. From then on, every change goes under its tool's **Updates** table, and each day's details (what I did, how, what broke and what I changed) are in that day's commit message — see the [commit history](../../commits/main).
 
 ## Contents
 
@@ -22,9 +22,10 @@ The earliest entries start on 10 March 2026. Entries up to 25 November 2026 were
 - [Container unloading and outlet split tool](#container-unloading-and-outlet-split-tool)
 - [Membership tools](#membership-tools)
 - [Automation and AI agents](#automation-and-ai-agents)
+- [Warehouse Picking & Ordering App](#warehouse-picking--ordering-app)
+- [SnapPO: invoice to draft PO](#snappo-invoice-to-draft-po)
 - [What I learned](#what-i-learned)
-- [Daily log](#daily-log)
-- [Tool folders](tools/) · [Daily notes](daily/)
+- [Tool folders and source code](tools/)
 
 ## Timeline at a glance
 
@@ -87,6 +88,13 @@ This was my first tool, and it went through four versions in eight months.
 
 Live: [somesh142.github.io/Stock-Take](https://somesh142.github.io/Stock-Take)
 
+**Updates**
+
+Newest first. Full details of each day are in the commit for that day.
+
+| Date | What changed | Problem → fix |
+| --- | --- | --- |
+
 ## Price tags and PriceLynk
 
 This is my biggest system: it started as a printer that wouldn't print and is now a multi-outlet pricing platform used every day.
@@ -135,6 +143,18 @@ The Netlify drag-and-drop deploy also fixed phones that couldn't reach the API w
 | v3.2 | Nov | Firebase | Camera scanner (ZXing), barcode matching, promo and combo tags | iPhone scanning failed; staff needed sale tags |
 | v4 | 23 Nov | Apps Script + Sheets | Rebuilt database, admin portal, staff printer; latest-price list, print tracking, live Cin7 option | Hit Firebase's free daily read limit; reprinting changed-back prices |
 
+**Updates**
+
+Newest first. Full details of each day are in the commit for that day.
+
+| Date | What changed | Problem → fix |
+| --- | --- | --- |
+| 1 Dec 2026 | Stock Transfer page: product list cached on the phone, entries saved locally and synced in batches; restyled to match the admin portal | Saving each scan to the server was too slow on the floor → local-first with background sync |
+| Late Nov 2026 | Stock Transfer page: scan or search, qty + expiry + batch, PDF/CSV/WhatsApp share, Open → Sent → Received, stored in the Sheet, offline queue | Old transfer form kept history on one device only → moved it to the shared Sheet |
+| Late Nov 2026 | Meeting report: one CSV per outlet with only net price changes since the last meeting, ≥10% jumps flagged | Prices changed and changed back were showing → collapse to latest price |
+| Late Nov 2026 | SKU as the product key; separate data per customer business; sync held if it would reprice >10% of products | Products sharing barcodes were lost under Firebase → switched to SKU |
+| Late Nov 2026 | Admin portal redesigned in a "Shelf Tag" style | "Server unreachable" after updates: I kept making new deployments → always edit the existing deployment with a new version |
+
 ## Online store (srimuruganonline.com)
 
 I built the online store on Shopify's Dawn theme with about 12,000 products synced from Cin7 Core, and it went live by late June.
@@ -171,6 +191,13 @@ I built the online store on Shopify's Dawn theme with about 12,000 products sync
 | v1.2 | 13 Sep | Bulk-published all SKUs to the mobile app channel | App showed only 1–2 products |
 | v2 | Nov | Homepage redesign on a theme copy, image standard, Pooja pre-orders | Cleaner look without touching the live theme |
 
+**Updates**
+
+Newest first. Full details of each day are in the commit for that day.
+
+| Date | What changed | Problem → fix |
+| --- | --- | --- |
+
 ## Aging, expiry and stock transfer tools
 
 These tools came from one goal: clear expired stock, rotate slow stock and move short-dated lines before they're lost, across five locations.
@@ -179,6 +206,13 @@ These tools came from one goal: clear expired stock, rotate slow stock and move 
 - **Power BI expiry dashboard (5 July).** I designed the data model: 6 Excel tables for weekly entry, a star schema, 17 DAX measures and 5 report pages.
 - **Offline transfer PDF app (28 October).** Staff take photos of products or a handwritten list; OCR reads name and expiry and the app builds a transfer PDF grouped by route and soonest expiry, with barcodes and sign-off lines. All libraries are bundled so it works offline. It worked in tests; iPhone and real handwriting were still untested at handover.
 - **Stock & Ordering Portal (13 November).** Before building, I reviewed the existing Singapore tool and listed what the new one must do better. The Australian design uses per-user login, cached stock from Cin7, transfers before new orders, and clear "no expiry tracking" labels for non-batch items.
+
+**Updates**
+
+Newest first. Full details of each day are in the commit for that day.
+
+| Date | What changed | Problem → fix |
+| --- | --- | --- |
 
 ## Container unloading and outlet split tool
 
@@ -208,10 +242,24 @@ Every container gets split across the outlets. I went from spreadsheets to a tap
 
 *Outlet Split Tally (v3) on a phone, before unloading starts.*
 
+**Updates**
+
+Newest first. Full details of each day are in the commit for that day.
+
+| Date | What changed | Problem → fix |
+| --- | --- | --- |
+
 ## Membership tools
 
 - **Membership points page (22 March).** A prototype that looks up a customer's Cin7 loyalty and purchases by phone number, through a small backend so API keys never sit in the browser.
 - **Members Club sign-up (1 November).** An Apps Script that builds the sign-up form and member list in one run, with Australian mobile validation and QR codes checked by decoding them before printing.
+
+**Updates**
+
+Newest first. Full details of each day are in the commit for that day.
+
+| Date | What changed | Problem → fix |
+| --- | --- | --- |
 
 ## Automation and AI agents
 
@@ -231,6 +279,54 @@ In November I started building tools that do the manual work themselves, with a 
 
 *SMT JARVIS dashboard in demo mode. All figures shown are generated sample data, not real sales.*
 
+**Updates**
+
+Newest first. Full details of each day are in the commit for that day.
+
+| Date | What changed | Problem → fix |
+| --- | --- | --- |
+
+## Warehouse Picking & Ordering App
+
+Replaces our paper order forms. Stores order from the warehouse on their phones, I pick from one screen, and everyone sees live Cin7 stock. Built on Google Apps Script + Google Sheets with the Cin7 Core API.
+
+- live warehouse stock every 15 minutes, with batch and expiry; product list synced daily
+- order form grouped by category in the order I build pallets (bags at the bottom, cartons on top); core lines stay listed at zero stock
+- pick for one store or several at once; flags orders bigger than system stock (usually an invoice not entered yet)
+- highlights short-dated stock so stores can take it with their delivery
+- PDF and Excel export for the inventory team and for checking at unloading
+
+I tested every change against a mock Cin7 and mock Google services, clicking through the real screens before deploying.
+
+**Updates**
+
+Newest first. Full details of each day are in the commit for that day.
+
+| Date | What changed | Problem → fix |
+| --- | --- | --- |
+| 6 Dec 2026 | New UI: sidebar on desktop, bottom tabs on mobile, dashboard charts for picking progress and pieces per store | First version was hard to read on a phone → rebuilt the screens in SMT green |
+| 6 Dec 2026 | Warehouse and admin PINs checked on the server; admin Setup tab for categories | Stores could see Picking and Dashboard → stores now only get Order, Expiring and My Orders. Login error after update: old Code.gs still deployed → pasted new file, deployed new version |
+| Dec 2026 | First version live: Cin7 stock sync, category order form, multi-store picking, expiry alerts, PDF/Excel | Stock stuck "2 days ago": auto-sync was never turned on → turned on the 15-min trigger. Cin7 location names must match exactly → added a matcher for location:bin names |
+
+## SnapPO: invoice to draft PO
+
+*Snap the invoice. Get the purchase order.* Reads a supplier invoice (photo or PDF), matches every line to our products and creates a **draft** PO in Cin7. A manager still authorises every PO.
+
+Matching, best first: my past corrections → supplier codes → barcode → SKU → fuzzy name, each line with a confidence score I review. v1 was a Node.js/Express app; I rebuilt it in Google Apps Script with a Google Sheet so there's no server to run. That's the version in use.
+
+**Updates**
+
+Newest first. Full details of each day are in the commit for that day.
+
+| Date | What changed | Problem → fix |
+| --- | --- | --- |
+| 4 Dec 2026 | Demo video for clients, using a made-up supplier and generic products | — |
+| 4 Dec 2026 | Totals match the supplier's: per-line rounding, GST and freight shown separately | My own total didn't match the app's → found and fixed rounding bugs |
+| 4 Dec 2026 | Fixes from real, messy invoices | Cheaper AI model rejected forced tool calls → changed the call. Cin7 needs an "Approach" field → defaults to "Stock first". App broke after creating a PO → send data as JSON text. Quantity read as 12 instead of 1 → caught in review; review stays mandatory |
+| 4 Dec 2026 | Cheap fast model by default, "Re-read with stronger AI" button | Cost at our invoice volume |
+| Dec 2026 | v2: rebuilt in Apps Script with a Google Sheet | v1 needed a server. Script first made standalone, not attached to the Sheet → recreated from the Sheet |
+| Dec 2026 | v1: Node.js app with the matching engine | — |
+
 ## What I learned
 
 The same few lessons came up again and again, and they now shape how I start every tool.
@@ -245,13 +341,3 @@ The same few lessons came up again and again, and they now shape how I start eve
 | Verify against the source | Invoice data in the unloading tool | Re-read the original; flag anything doubtful |
 | Keep secrets out of the browser | Membership page, reviewing older tools | Keys stay on a backend or in Script Properties; rotate if exposed |
 | A human approves | JARVIS approvals, draft records in Cin7 | Tools create drafts; a manager authorises in Cin7 |
-
-## Daily log
-
-One entry per day I build or change a tool, newest first, each added in its own commit.
-
-| Date | Tool | What I did | Problem → fix | Status |
-| --- | --- | --- | --- | --- |
-| 6 Dec 2026 | Warehouse Picking & Ordering App | Added warehouse/admin PINs, an admin Setup tab for categories, and a new phone-friendly UI with dashboard charts | Login error: old Code.gs still deployed → pasted new file, new version. Stock stuck: auto-sync off → turned on 15-min trigger | Live |
-| 4 Dec 2026 | SnapPO | Built invoice → draft Cin7 PO agent; rebuilt from Node.js to Apps Script; demo video | Totals off by rounding → per-line rounding with GST/freight. Cin7 needed "Approach" field → default added | Working; drafts only |
-| 1 Dec 2026 | PriceLynk Stock Transfer | Shared stock transfer page with scan, expiry/batch, PDF/CSV/WhatsApp and status flow | Per-scan saving too slow → cached products on phone, batched sync | Rolling out |

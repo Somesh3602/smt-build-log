@@ -1,14 +1,5 @@
-# Price tag printer
+# Price tag printer — source code
 
-Python ESC/POS print server for the Epson TM-T82X and the customer price-check pages.
+The story and every update for this tool: [main build log → Price tag printer](../../README.md#price-tags-and-pricelynk).
 
-Full story so far: [main build log](../../README.md#price-tags-and-pricelynk).
-
-## Changelog
-
-| Date | What changed | Problem → fix |
-| --- | --- | --- |
-
-## Files
-
-Source files go in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload.
+Code is in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload. Each change to a file is a commit, so the file history shows every version.

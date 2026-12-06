@@ -1,14 +1,5 @@
-# Online store
+# Online store — source code
 
-Shopify store srimuruganonline.com (Sri Murugan Plus) on the Dawn theme.
+The story and every update for this tool: [main build log → Online store](../../README.md#online-store-srimuruganonlinecom).
 
-Full story so far: [main build log](../../README.md#online-store-srimuruganonlinecom).
-
-## Changelog
-
-| Date | What changed | Problem → fix |
-| --- | --- | --- |
-
-## Files
-
-Source files go in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload.
+Code is in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload. Each change to a file is a commit, so the file history shows every version.

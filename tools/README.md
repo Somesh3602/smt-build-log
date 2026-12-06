@@ -1,6 +1,6 @@
 # Tools
 
-One folder per tool. Each has a `README.md` (what it does, how I built it, changelog with problems and fixes) and a `src/` folder with the code.
+One folder per tool. Each holds the tool's code in `src/`. The story and updates for every tool are in the [main README](../README.md).
 
 | Folder | Tool |
 | --- | --- |

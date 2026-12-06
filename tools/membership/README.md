@@ -1,14 +1,5 @@
-# Membership tools
+# Membership tools — source code
 
-Members Club sign-up form and points lookup prototype.
+The story and every update for this tool: [main build log → Membership tools](../../README.md#membership-tools).
 
-Full story so far: [main build log](../../README.md#membership-tools).
-
-## Changelog
-
-| Date | What changed | Problem → fix |
-| --- | --- | --- |
-
-## Files
-
-Source files go in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload.
+Code is in [`src/`](src/). Keys, PINs, sheet IDs and customer data are removed before upload. Each change to a file is a commit, so the file history shows every version.
